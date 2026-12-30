@@ -1,0 +1,30 @@
+{
+  "name": "ha-bird-card",
+  "version": "1.0.0",
+  "description": "Lovelace card for the birds of the garden in Home Assistant: species spotted, recorded calls and last visits",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/juju35/ha-bird-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/juju35/ha-bird-card/issues"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/bird-card.js",
+    "test": "node --test test/*.test.mjs",
+    "coverage": "node --test --experimental-test-coverage --test-coverage-include=\"report/assembled-*.mjs\" test/*.test.mjs",
+    "screenshots": "npm run build && node scripts/screenshots.mjs",
+    "pretest": "npm run build",
+    "precoverage": "npm run build"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@mdi/js": "^7.4.47",
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  }
+}

@@ -1,0 +1,9 @@
+import "./card-picker.js";
+import "./bird/i18n/strings.js";
+import "./bird/model.js";
+import "./bird/styles.js";
+import "./bird/view.js";
+import "./bird/card.js";
+import "./bird/mini.js";
+import "./bird/editor.js";
+import "./bird/register.js";
