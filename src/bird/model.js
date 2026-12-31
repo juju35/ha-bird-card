@@ -1,16 +1,18 @@
-export function records(hass, config) {
-  const sources =
-    config.entities ??
-    Object.keys(hass.states).filter((id) => {
-      const meta = hass.entities?.[id];
-      return (
-        id.startsWith("sensor.") &&
-        !meta?.hidden &&
-        !meta?.hidden_by &&
-        !meta?.entity_category &&
-        Array.isArray(hass.states[id].attributes?.bird_observations)
-      );
-    });
+// The sensors with a list of observations, hidden and diagnostic ones left out.
+export function discover(hass) {
+  return Object.keys(hass.states).filter((id) => {
+    const meta = hass.entities?.[id];
+    return (
+      id.startsWith("sensor.") &&
+      !meta?.hidden &&
+      !meta?.hidden_by &&
+      !meta?.entity_category &&
+      Array.isArray(hass.states[id].attributes?.bird_observations)
+    );
+  });
+}
+
+export function records(hass, config, sources = config.entities ?? discover(hass)) {
   const result = [];
   for (const id of new Set(sources)) {
     const entity = hass.states[id];

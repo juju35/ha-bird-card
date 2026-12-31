@@ -38,7 +38,14 @@ The illustrated header shows the total number of visits and distinct species. Us
 
 ## Supported integrations
 
-The cards read sensor attributes. A [Template sensor](https://www.home-assistant.io/integrations/template/) can adapt data from your detector. The cards do not identify birds or record audio.
+The cards read a `bird_observations` list in the attributes of a sensor, whatever the detector. No detector publishes this list by itself yet: one of these integrations adapts its data.
+
+| Integration | Use |
+|---|---|
+| [Template](https://www.home-assistant.io/integrations/template/) | Build the list from the entities of your detector, as in the [example](#example-sensor) |
+| [MQTT sensor](https://www.home-assistant.io/integrations/sensor.mqtt/) | Read the list from a JSON message with `json_attributes_topic` |
+
+The cards do not identify birds or record audio.
 
 ## Prerequisites
 
@@ -55,7 +62,7 @@ Click the button below to add the repository directly:
 
 [![Add to the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=juju35&repository=ha-bird-card&category=plugin)
 
-Then click **Install** and restart Home Assistant.
+Then click **Install**, and reload your browser when the Marketplace asks you to.
 
 Or manually:
 
@@ -137,7 +144,7 @@ For a recording, add a field such as `"audio": "/local/birds/robin.wav"` to one 
 
 The card discovers visible sensors with a `bird_observations` list, excluding diagnostic and configuration entities. A manual list replaces discovery. Unavailable sources, missing names and unreadable dates are skipped. Species names are grouped without regard to case or surrounding spaces. Times use the Home Assistant time zone when available.
 
-The source decides how much history to keep. Removing a visit from the source also removes it from the card. Selecting multiple sensors that report the same visit counts it multiple times. Recordings load only when you press Play.
+The source decides how much history to keep. The card writes 60 tiles at first, and the next ones as you scroll the list. Removing a visit from the source also removes it from the card. Selecting multiple sensors that report the same visit counts it multiple times. Recordings load only when you press Play.
 
 ## Development
 

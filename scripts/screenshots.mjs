@@ -201,10 +201,50 @@ export async function verify(capture = false) {
         list.scrollTop = 51;
         el.hass = { ...window.h };
         if (list !== root.querySelector("section") || list.scrollTop !== 51) return false;
-        window.h.states["sensor.garden"].attributes.bird_observations[0].species = "Blackbird";
-        el.hass = window.h;
+        const [first, ...others] = window.h.states["sensor.garden"].attributes.bird_observations;
+        const bird_observations = [{ ...first, species: "Blackbird" }, ...others];
+        const garden = { ...window.h.states["sensor.garden"], attributes: { bird_observations } };
+        window.h = { ...window.h, states: { ...window.h.states, "sensor.garden": garden } };
+        for (const c of document.querySelectorAll("bird-card,bird-mini-card")) c.hass = window.h;
         return root.querySelector("ha-card") === shell && root.querySelector("section").scrollTop === 51;
       }),
+    );
+    // A long history is written a part at a time, and the other entities cost nothing.
+    assert.deepEqual(
+      await page.evaluate(async () => {
+        const el = document.body.appendChild(document.createElement("bird-card"));
+        const bird_observations = Array.from({ length: 150 }, (_, i) => ({
+          species: "Robin",
+          timestamp: new Date(Date.UTC(2026, 11, 30) - i * 60000).toISOString(),
+        }));
+        let reads = 0;
+        const long = {
+          state: "150",
+          get attributes() {
+            reads++;
+            return { bird_observations };
+          },
+        };
+        el.setConfig({ view: "visits", entities: ["sensor.long"], illustration_theme: "night" });
+        el.hass = { ...window.h, themes: { darkMode: false }, states: { "sensor.long": long } };
+        const root = el.shadowRoot;
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        const count = () => root.querySelectorAll("article").length;
+        const counts = [count()];
+        reads = 0;
+        for (let i = 0; i < 100; i++) el.hass = { ...el.hass, states: { "sensor.long": long, "sensor.x": { state: i } } };
+        const idle = reads;
+        for (let i = 0; i < 2; i++) {
+          const list = root.querySelector("section");
+          const top = (list.scrollTop = list.scrollHeight);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+          counts.push(count(), root.querySelector("section").scrollTop <= top && root.querySelector("section").scrollTop > 0);
+        }
+        const night = [root.querySelector("ha-card").className, root.querySelector("header").classList.contains("night")];
+        el.remove();
+        return { counts, idle, night };
+      }),
+      { counts: [60, 120, true, 150, true], idle: 0, night: ["", true] },
     );
     const mini = page.locator("bird-mini-card");
     await mini.locator("button").click();
@@ -222,6 +262,9 @@ export async function verify(capture = false) {
     await checkZoom(mini, true);
     await page.keyboard.press("Enter");
     await checkZoom(mini, false);
+    await card.locator('[data-view="collection"]').press("Enter");
+    await card.locator('[data-view="visits"]').press("Enter");
+    assert.equal(await card.evaluate((el) => el.shadowRoot.activeElement?.dataset.view), "visits");
     await card.locator("[data-audio]").first().click();
     await page.waitForFunction(
       () => document.querySelector("bird-card").shadowRoot.querySelector("audio")?.currentTime > 0,
