@@ -2,10 +2,10 @@ export const css = `
 :host{display:block;color:var(--primary-text-color,#213447);font:14px system-ui}
 ha-card{display:block;overflow:hidden;container-type:inline-size;--ink:var(--primary-text-color,#213447);--accent:#116951}
 .dark{--accent:#80dfbe;--ink:var(--primary-text-color,#eef6ff)}
-header{height:90px;display:flex;align-items:center;gap:9px;padding:0 12px;position:relative;background:linear-gradient(145deg,#dcf4ff,#fff4ce);box-shadow:inset 0 -5px #69957a}
-.dark header{background:linear-gradient(125deg,#193747,#363657);box-shadow:inset 0 -5px #538074}
+header{height:90px;--accent:#116951;color:#213447;display:flex;align-items:center;gap:9px;padding:0 12px;position:relative;background:linear-gradient(145deg,#dcf4ff,#fff4ce);box-shadow:inset 0 -5px #69957a}
+header.night{--accent:#80dfbe;color:#eef6ff;background:linear-gradient(125deg,#193747,#363657);box-shadow:inset 0 -5px #538074}
 header.pond{background:linear-gradient(140deg,#e1f4ff,#f9dee0);box-shadow:inset 0 -5px #669fbb}
-.dark header.pond{background:linear-gradient(140deg,#193449,#573959);box-shadow:inset 0 -5px #4d8197}
+header.night.pond{background:linear-gradient(140deg,#193449,#573959);box-shadow:inset 0 -5px #4d8197}
 header.pond::after{background:repeating-linear-gradient(165deg,transparent 0 7px,#ddf8ff66 7px 9px)}
 .scene{position:absolute;height:85px;bottom:5px;left:46%;width:28%}
 i{border-radius:50%;width:40px;height:40px;display:grid;place-items:center;flex:none;color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
@@ -28,9 +28,9 @@ article:has(audio){flex-wrap:wrap}
   .zoom { all: unset; position: absolute; z-index: 2; top: 5px; right: 5px; cursor: pointer; width: 24px; height: 24px; border-radius: 50%;
           display: grid; place-items: center; color: #33506b; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.7);
           -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .dark .zoom, .zoom.on-night { color: #ffffff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
+  .night .zoom { color: #ffffff; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2); }
   .zoom:hover { background: rgba(255,255,255,.75); }
-  .dark .zoom:hover, .zoom.on-night:hover { background: rgba(255,255,255,.22); }
+  .night .zoom:hover { background: rgba(255,255,255,.22); }
   .zoom .icon { width: 16px; height: 16px; }
 .zoom:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 header:has(.zoom) em{margin-right:22px}

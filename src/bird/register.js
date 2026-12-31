@@ -18,3 +18,4 @@ for (const [type, Card] of [
     documentationURL: "https://github.com/juju35/ha-bird-card",
   });
 }
+console.info(`%c HA-BIRD-CARD %c v${BIRD_CARD_VERSION} `, "background:#116951;color:#fff;font-weight:700", "");

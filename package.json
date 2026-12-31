@@ -1,6 +1,6 @@
 {
   "name": "ha-bird-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace card for the birds of the garden in Home Assistant: species spotted, recorded calls and last visits",
   "repository": {
     "type": "git",
