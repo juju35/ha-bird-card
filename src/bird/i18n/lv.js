@@ -1,5 +1,6 @@
 export default {
   view: "Sākuma skats",
+  animations: "Animācijas",
   illustration_theme: "Ilustrācijas tēma",
   theme_auto: "Automātiski (seko tēmai)",
   theme_day: "Diena",

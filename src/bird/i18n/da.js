@@ -1,5 +1,6 @@
 export default {
   view: "Startvisning",
+  animations: "Animationer",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatisk (følger temaet)",
   theme_day: "Dag",

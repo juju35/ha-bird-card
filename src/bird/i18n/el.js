@@ -1,5 +1,6 @@
 export default {
   view: "Αρχική προβολή",
+  animations: "Κινούμενα σχέδια",
   illustration_theme: "Θέμα εικονογράφησης",
   theme_auto: "Αυτόματο (ακολουθεί το θέμα)",
   theme_day: "Ημέρα",

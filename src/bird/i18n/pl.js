@@ -1,5 +1,6 @@
 export default {
   view: "Widok początkowy",
+  animations: "Animacje",
   illustration_theme: "Motyw ilustracji",
   theme_auto: "Automatycznie (według motywu)",
   theme_day: "Dzień",

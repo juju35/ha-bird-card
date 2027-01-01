@@ -1,5 +1,6 @@
 export default {
   view: "Vizualizare inițială",
+  animations: "Animații",
   illustration_theme: "Tema ilustrației",
   theme_auto: "Automat (urmează tema)",
   theme_day: "Zi",
