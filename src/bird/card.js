@@ -7,6 +7,11 @@ export const words = (h) => STRINGS[h?.language] || STRINGS[h?.language?.split("
 const escapeText = (value) =>
   String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 
+// A header written again goes on moving from where it was: every loop counts from the same instant, that of the page.
+const keepLoops = (root) => {
+  for (const run of root.getAnimations?.() ?? []) if (run.effect.getTiming().iterations === Infinity) run.startTime = 0;
+};
+
 // Tiles written at first, then each time the list is scrolled near its end.
 const PAGE = 60;
 
@@ -170,7 +175,8 @@ export class BirdCard extends HTMLElement {
       )
       .join("") || t.empty
   }</section>`);
-    this.card.className = h.themes?.darkMode ? "dark" : "";
+    const look = h.themes?.darkMode ? "dark" : "";
+    if (this.card.className !== look) this.card.className = look;
     if (this.last === html) return;
     const top = this.previous === grid ? this.card.querySelector("section")?.scrollTop : 0;
     const player = this.card.querySelector("audio");
@@ -178,6 +184,7 @@ export class BirdCard extends HTMLElement {
     this.previous = grid;
     this.last = html;
     this.card.innerHTML = html;
+    keepLoops(this.shadowRoot);
     if (player) {
       const button = [...this.card.querySelectorAll("[data-audio]")].find(
         (el) =>
