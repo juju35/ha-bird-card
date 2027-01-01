@@ -130,6 +130,7 @@ For a recording, add a field such as `"audio": "/local/birds/robin.wav"` to one 
 |---|---|---|---|
 | `title` | Localized Birds | both | Header text |
 | `view` | `collection` | both | Initial view, `collection` or `visits` |
+| `animations` | `true` | both | The bird of the header breathes, blinks and sings, once there are visits. `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | `auto` | both | Follow Home Assistant or select `day` or `night` |
 | `entities` | Automatic | YAML only | List of sensor entity IDs for either card |
 | `zoom` | `true` | mini | Show the detail button |
@@ -142,6 +143,12 @@ For a recording, add a field such as `"audio": "/local/birds/robin.wav"` to one 
 | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/visits.png" width="360" alt="Visits"> | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/visits-dark.png" width="360" alt="Visits at night"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/mini.png" width="360" alt="Mini"> | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/mini-dark.png" width="360" alt="Mini at night"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/mini-expanded.png" width="360" alt="Expanded mini"> | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/mini-expanded-dark.png" width="360" alt="Expanded mini at night"> |
+
+### Animations
+
+| Light | Dark |
+|---|---|
+| <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/singing.gif" alt="the bird breathes, blinks and sings, light" width="380"> | <img src="https://raw.githubusercontent.com/juju35/ha-bird-card/main/screenshots/singing-dark.gif" alt="the bird breathes, blinks and sings, dark" width="380"> |
 
 ## How it works
 

@@ -1,5 +1,6 @@
 export default {
   view: "Kezdőnézet",
+  animations: "Animációk",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",
   theme_day: "Nappal",

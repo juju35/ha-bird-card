@@ -29,6 +29,7 @@ export class BirdEditor extends HTMLElement {
     this.form.hass = this.h;
     this.form.data = {
       view: "collection",
+      animations: true,
       illustration_theme: "auto",
       ...(this.mini ? { zoom: true } : {}),
       ...this._config,
@@ -41,6 +42,7 @@ export class BirdEditor extends HTMLElement {
     this.form.schema = [
       { name: "title", selector: { text: {} } },
       select("view", ["collection", "visits"]),
+      { name: "animations", selector: { boolean: {} } },
       select("illustration_theme", ["auto", "day", "night"], "theme_"),
       ...(this.mini ? [{ name: "zoom", selector: { boolean: {} } }] : []),
     ];

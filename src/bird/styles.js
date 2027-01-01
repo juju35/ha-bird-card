@@ -37,6 +37,17 @@ header:has(.zoom) em{margin-right:22px}
 header::after{content:"";position:absolute;inset:auto 0 0;height:5px;background:repeating-linear-gradient(115deg,#38583155 0 1px,transparent 1px 5px)}
 article em{font-size:13px}
 article button{font-size:13px}
+/* The bird breathes, blinks and sings. Its lid and its notes are only there while they move. */
+.lid,.note{opacity:0}
+@media (prefers-reduced-motion: no-preference) {
+.bird{animation:bird-breathe 2.25s ease-in-out infinite}
+.lid{animation:bird-blink 4.5s linear infinite}
+.note{animation:bird-note 4.5s ease-out infinite backwards}
+.n1{animation-delay:.7s}.n2{animation-delay:1.4s}
+}
+@keyframes bird-breathe{50%{transform:translateY(-1.2px)}}
+@keyframes bird-blink{0%,44%,52%,100%{opacity:0}46%,50%{opacity:1}}
+@keyframes bird-note{0%{transform:translate(4px,6px);opacity:0}15%{opacity:1}60%,100%{transform:translate(-13px,-15px);opacity:0}}
 @container(max-width:410px){.scene{width:21%;left:43%}header{gap:5px;padding:0 8px}article{padding:9px}header div{max-width:26%}}
 @container(max-width:315px){.scene{display:none}header div{max-width:40%}}
 `;

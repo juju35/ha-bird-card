@@ -5,6 +5,7 @@ export function scene(night, active, waterside = false) {
   return scenes.get(key);
 }
 function drawGarden(night, active, waterside) {
+  const ink = night ? "#ffe2a0" : "#116951";
   return `<svg class="scene" viewBox="0 0 135 85" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
  <defs>
  <linearGradient id="plumage" x2=".2" y2="1"><stop stop-color="${night ? "#b9cbec" : "#98a5a3"}"/><stop offset=".42" stop-color="#597082"/><stop offset="1" stop-color="#273847"/></linearGradient>
@@ -39,17 +40,17 @@ function drawGarden(night, active, waterside) {
  }
  ${
    active
-     ? `<path d="M49 54l3 5-2 6-5 2m5-2 5 1m5-12 4 4-1 5-6 2m6-2 4 1" stroke="#4c342e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+     ? `<g class="bird"><path d="M49 54l3 5-2 6-5 2m5-2 5 1m5-12 4 4-1 5-6 2m6-2 4 1" stroke="#4c342e" stroke-width="1.6" stroke-linecap="round" fill="none"/>
  <path d="M69 37l30 19-28-4" fill="#41556b"/>
  <path d="M32 30C32 3 62 8 68 27L86 46Q74 63 51 59Q28 54 32 30" fill="url(#plumage)"/>
  <path d="M32 30Q44 21 55 33L76 52Q64 65 44 57Q30 49 32 30" fill="#fff1d2"/>
  <path d="M33 26Q50 12 55 32Q60 47 41 52Q28 44 33 26" fill="url(#breast)"/>
  <path d="M32 27L21 31 33 33" fill="#51443b"/>
- <circle cx="42" cy="23" r="4" fill="#182634"/><circle cx="43" cy="22" r="1.5" fill="#fff"/>
+ <circle cx="42" cy="23" r="4" fill="#182634"/><circle cx="43" cy="22" r="1.5" fill="#fff"/><g class="lid"><circle cx="42" cy="23" r="4.6" fill="#8a96a0"/><path d="M38 24q4 3 8 0" stroke="#33424f" stroke-width="1.2" fill="none"/></g>
  <path d="M56 31Q68 23 89 48Q56 52 56 31" fill="#394f62"/>
  <path d="M60 34q4 6 20 10m-15-11 13 6" stroke="#93acaf" stroke-width="1.5"/>
  <path d="M58 31q4 11 23 16M38 17q8-7 18-1M42 54q8 5 17 3" fill="none" stroke="#fff4cc" stroke-opacity=".65"/>
- <path d="M63 40l4 4m2-3 5 4m-21 1 4 3m-6 0 4 3" stroke="#b5bfbb" stroke-linecap="round"/>`
+ <path d="M63 40l4 4m2-3 5 4m-21 1 4 3m-6 0 4 3" stroke="#b5bfbb" stroke-linecap="round"/></g>${[0, 1, 2].map((i) => `<g class="note n${i}"><ellipse cx="16" cy="26" rx="2.4" ry="1.8" fill="${ink}"/><path d="M18 26V16l4 2" stroke="${ink}" stroke-width="1.2" fill="none"/></g>`).join("")}`
      : ""
  }
  </svg>`;

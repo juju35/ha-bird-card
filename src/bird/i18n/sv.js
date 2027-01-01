@@ -1,5 +1,6 @@
 export default {
   view: "Startvy",
+  animations: "Animationer",
   illustration_theme: "Illustrationstema",
   theme_auto: "Automatiskt (följer temat)",
   theme_day: "Dag",

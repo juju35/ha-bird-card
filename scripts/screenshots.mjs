@@ -3,6 +3,7 @@ import { mdiBird, mdiFeather } from "@mdi/js";
 import { mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
+import { recordGif } from "./gif.mjs";
 export async function verify(capture = false) {
   const safari = !!process.env.WEBKIT_PATH;
   const engine = safari ? webkit : chromium;
@@ -180,6 +181,7 @@ export async function verify(capture = false) {
       await checkZoom(folded, false);
       assert.equal((await folded.boundingBox()).height, 90);
       await shot(folded, "mini", darkMode);
+      if (capture) await recordGif(page, "bird-mini-card", `screenshots/singing${darkMode ? "-dark" : ""}.gif`, 4500);
       await inspect(folded, "bird", darkMode);
       await folded.locator(".zoom").click();
       await folded.locator('[data-view="visits"]').click();
